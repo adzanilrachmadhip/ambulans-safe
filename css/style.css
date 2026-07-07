@@ -1,0 +1,72 @@
+:root {
+  --brand-red: #B71C1C;
+}
+
+body {
+  background-color: #f5f5f5;
+}
+
+.navbar-corporate {
+  background-color: var(--brand-red);
+}
+
+.navbar-corporate .navbar-brand {
+  color: #ffffff;
+}
+
+.sidebar-card {
+  border: 1px solid #ced4da;
+  border-radius: 2px;
+}
+
+.card {
+  border-radius: 2px;
+}
+
+#map,
+#cctv-placeholder {
+  height: 640px;
+  width: 100%;
+  border: 1px solid #ced4da;
+}
+
+.result-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.route-mode-btn.active {
+  font-weight: 600;
+}
+
+.hospital-marker-icon,
+.incident-marker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 13px;
+  border: 2px solid #ffffff;
+}
+
+.hospital-marker-icon {
+  background-color: #1565C0;
+}
+
+.incident-marker-icon {
+  background-color: #212529;
+}
+
+.leaflet-overlay-pane path {
+  transition: stroke-width 300ms ease, stroke-opacity 300ms ease;
+}
+
+.comparison-color-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #ced4da;
+}

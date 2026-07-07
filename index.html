@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Ambulance Routing - Surabaya</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-dark navbar-corporate mb-3">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">Sistem Ambulance Routing - Surabaya</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Sidebar / Panel Kontrol -->
+      <div class="col-md-4 mb-3">
+        <div class="card sidebar-card">
+          <div class="card-header">
+            Panel Kontrol
+          </div>
+          <div class="card-body">
+
+            <p id="instruction-text" class="mb-2">
+              <i class="bi bi-cursor"></i>
+              Klik peta untuk menandai lokasi kejadian.
+            </p>
+            <p class="mb-3">
+              Koordinat kejadian: <span id="incident-coord" class="fw-semibold">-</span>
+            </p>
+
+            <div id="hospital-select-group" class="mb-3">
+              <label for="hospital-select" class="form-label">Pilih Rumah Sakit Tujuan</label>
+              <select id="hospital-select" class="form-select">
+                <option value="" selected disabled>-- Memuat data rumah sakit... --</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label d-block">Mode Perhitungan Rute</label>
+              <div id="mode-button-group" class="btn-group d-flex flex-wrap" role="group" aria-label="Mode routing">
+                <button type="button" class="btn btn-outline-danger route-mode-btn" data-mode="shortest">Shortest Path</button>
+                <button type="button" class="btn btn-outline-danger route-mode-btn" data-mode="safest">Safest Path</button>
+                <button type="button" class="btn btn-outline-danger route-mode-btn" data-mode="mix">Mix Route</button>
+                <button type="button" class="btn btn-outline-danger route-mode-btn" data-mode="cctv">CCTV Analysis</button>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <button type="button" id="reset-btn" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Reset / Analisis Baru
+              </button>
+            </div>
+
+            <div id="alpha-slider-wrapper" class="mb-3 d-none">
+              <label for="alpha-slider" class="form-label">
+                Bobot Waktu vs Risiko (&alpha; = <span id="alpha-value">0.50</span>)
+              </label>
+              <input type="range" class="form-range" id="alpha-slider" min="0" max="1" step="0.05" value="0.5">
+              <div class="d-flex justify-content-between small text-muted">
+                <span>0.0 - Prioritas Aman</span>
+                <span>1.0 - Prioritas Cepat</span>
+              </div>
+            </div>
+
+            <div id="progress-text" class="small text-muted mb-2"></div>
+
+            <div id="error-alert" class="alert alert-danger d-none" role="alert"></div>
+
+            <div id="result-panel-wrapper">
+              <div class="card">
+                <div class="card-header">
+                  Hasil Rute
+                </div>
+                <div class="card-body">
+                  <table class="table table-sm table-borderless mb-0">
+                    <tbody>
+                      <tr>
+                        <td>Jarak Tempuh</td>
+                        <td class="result-value" id="result-distance">-</td>
+                      </tr>
+                      <tr>
+                        <td>Estimasi Waktu Tempuh</td>
+                        <td class="result-value" id="result-duration">-</td>
+                      </tr>
+                      <tr id="result-risk-row" class="d-none">
+                        <td>Skor Risiko Rata-rata</td>
+                        <td class="result-value" id="result-risk">-</td>
+                      </tr>
+                      <tr id="result-mix-row" class="d-none">
+                        <td>Bobot Waktu / Risiko</td>
+                        <td class="result-value">
+                          <span id="result-weight-time">-</span> / <span id="result-weight-risk">-</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div id="result-note" class="small text-muted mt-2 d-none"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="comparison-panel-wrapper" class="mt-3 d-none">
+              <div class="card">
+                <div class="card-header">
+                  Perbandingan Mode
+                </div>
+                <div class="card-body">
+                  <p class="small text-muted mb-2">
+                    Klik mode lain (mis. Safest Path setelah Shortest Path) untuk membandingkan rute pada peta yang sama.
+                  </p>
+                  <table class="table table-sm mb-0">
+                    <thead>
+                      <tr>
+                        <th></th>
+                        <th>Mode</th>
+                        <th>Jarak</th>
+                        <th>Waktu</th>
+                        <th>Risiko</th>
+                      </tr>
+                    </thead>
+                    <tbody id="comparison-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Peta -->
+      <div class="col-md-8 mb-3">
+        <div id="map-panel">
+          <div id="map"></div>
+        </div>
+        <div id="cctv-placeholder" class="card d-none">
+          <div class="card-body text-center d-flex align-items-center justify-content-center">
+            <p class="mb-0 fs-5">Mode CCTV Analysis masih dalam tahap pengembangan.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.gridlayer.googlemutant@0.14.1/dist/Leaflet.GoogleMutant.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/map-init.js"></script>
+  <script src="js/risk-scoring.js"></script>
+  <script src="js/routing.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

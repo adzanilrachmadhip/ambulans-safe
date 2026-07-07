@@ -1,0 +1,100 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "nama": "RSUD Dr. Soetomo", "alamat": "Jl. Mayjend Prof. Dr. Moestopo 6-8, Gubeng" },
+      "geometry": { "type": "Point", "coordinates": [112.7460, -7.2646] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Siloam Surabaya", "alamat": "Jl. Raya Gubeng 70" },
+      "geometry": { "type": "Point", "coordinates": [112.7448, -7.2811] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Premier Surabaya", "alamat": "Jl. Nginden Intan Barat" },
+      "geometry": { "type": "Point", "coordinates": [112.7735, -7.2891] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RSAL Dr. Ramelan", "alamat": "Jl. Gadung No. 1, Wonokromo" },
+      "geometry": { "type": "Point", "coordinates": [112.7268, -7.3086] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Islam Surabaya (Jemursari)", "alamat": "Jl. Jemursari No. 51-57" },
+      "geometry": { "type": "Point", "coordinates": [112.7500, -7.3184] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RSU Haji Surabaya", "alamat": "Jl. Manyar Kertoadi" },
+      "geometry": { "type": "Point", "coordinates": [112.7830, -7.2870] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Bhayangkara Surabaya", "alamat": "Jl. Ahmad Yani No. 116" },
+      "geometry": { "type": "Point", "coordinates": [112.7371, -7.3231] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Adi Husada Undaan Wetan", "alamat": "Jl. Undaan Wetan No. 40" },
+      "geometry": { "type": "Point", "coordinates": [112.7383, -7.2497] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Adi Husada Kapasari", "alamat": "Jl. Kapasari No. 95" },
+      "geometry": { "type": "Point", "coordinates": [112.7526, -7.2469] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS William Booth", "alamat": "Jl. Diponegoro No. 34" },
+      "geometry": { "type": "Point", "coordinates": [112.7358, -7.2853] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS St. Vincentius a Paulo (RKZ)", "alamat": "Jl. Diponegoro No. 51" },
+      "geometry": { "type": "Point", "coordinates": [112.7367, -7.2892] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Mitra Keluarga Surabaya", "alamat": "Jl. Satelit Indah II" },
+      "geometry": { "type": "Point", "coordinates": [112.7014, -7.2648] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "National Hospital Surabaya", "alamat": "Jl. Boulevard Famili Selatan, Graha Famili" },
+      "geometry": { "type": "Point", "coordinates": [112.6949, -7.2789] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Husada Utama", "alamat": "Jl. Prof. Dr. Moestopo No. 31-35" },
+      "geometry": { "type": "Point", "coordinates": [112.7477, -7.2664] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Bedah Surabaya", "alamat": "Jl. Raya Manyar No. 9" },
+      "geometry": { "type": "Point", "coordinates": [112.7645, -7.2810] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS PHC Surabaya", "alamat": "Jl. Prapat Kurung Selatan No. 1, Tanjung Perak" },
+      "geometry": { "type": "Point", "coordinates": [112.7367, -7.2036] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Bhakti Rahayu Surabaya", "alamat": "Jl. Ketintang Baru No. 22" },
+      "geometry": { "type": "Point", "coordinates": [112.7195, -7.3234] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RS Al Irsyad Surabaya", "alamat": "Jl. KH Mas Mansyur No. 210-212" },
+      "geometry": { "type": "Point", "coordinates": [112.7378, -7.2380] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nama": "RSIA Kendangsari Merr", "alamat": "Jl. Kendangsari Blok Merr" },
+      "geometry": { "type": "Point", "coordinates": [112.7712, -7.3175] }
+    }
+  ]
+}
