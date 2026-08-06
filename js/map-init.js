@@ -18,6 +18,12 @@ const ROUTE_COLORS = {
   mix: '#6A1B9A'
 };
 
+const ROUTE_LABELS = {
+  shortest: 'Rute Tercepat',
+  safest: 'Rute Teraman',
+  mix: 'Rute Gabungan'
+};
+
 const incidentIcon = L.divIcon({
   className: '',
   html: '<div class="incident-marker-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>',
@@ -54,6 +60,56 @@ function addOsmFallbackLayer() {
   }).addTo(map);
 }
 
+// Kontrol gabungan: arah mata angin (atas) + legenda (bawah), ditempatkan
+// sebagai satu box di pojok kanan atas sesuai kaidah kartografi standar.
+L.Control.MapDecorations = L.Control.extend({
+  options: { position: 'topright' },
+
+  onAdd: function () {
+    const container = L.DomUtil.create('div', 'map-decorations-control');
+
+    container.innerHTML = `
+      <div class="north-arrow-box" title="Arah Utara">
+        <div class="north-arrow"><i class="bi bi-caret-up-fill"></i></div>
+        <div class="north-arrow-label">U</div>
+      </div>
+      <div class="map-legend-box">
+        <div class="legend-title">Legenda</div>
+        <div class="legend-item">
+          <span class="legend-swatch legend-line" style="background:${ROUTE_COLORS.shortest}"></span>
+          <span>${ROUTE_LABELS.shortest}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch legend-line" style="background:${ROUTE_COLORS.safest}"></span>
+          <span>${ROUTE_LABELS.safest}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch legend-line" style="background:${ROUTE_COLORS.mix}"></span>
+          <span>${ROUTE_LABELS.mix}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch legend-icon"><i class="bi bi-exclamation-triangle-fill"></i></span>
+          <span>Lokasi Kejadian</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch legend-icon"><i class="bi bi-hospital"></i></span>
+          <span>Rumah Sakit</span>
+        </div>
+      </div>
+    `;
+
+    // Supaya klik/scroll di dalam box legenda tidak ikut men-trigger event peta di baliknya.
+    L.DomEvent.disableClickPropagation(container);
+    L.DomEvent.disableScrollPropagation(container);
+
+    return container;
+  }
+});
+
+function addMapDecorations() {
+  new L.Control.MapDecorations().addTo(map);
+}
+
 async function initMap() {
   map = L.map('map').setView(SURABAYA_CENTER, SURABAYA_ZOOM);
 
@@ -67,6 +123,8 @@ async function initMap() {
   } else {
     addOsmFallbackLayer();
   }
+
+  addMapDecorations();
 
   map.on('click', (e) => onMapClick(e.latlng.lat, e.latlng.lng));
 
@@ -98,7 +156,8 @@ async function loadHospitalData() {
   hospitalsData.forEach((feature) => {
     const [lng, lat] = feature.geometry.coordinates;
     const marker = L.marker([lat, lng], { icon: hospitalIcon }).addTo(map);
-    marker.bindPopup(feature.properties.nama);
+    // Fix: key GeoJSON adalah "name", bukan "nama".
+    marker.bindPopup(feature.properties.name);
     hospitalMarkers.push(marker);
   });
 
