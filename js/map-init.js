@@ -1,5 +1,3 @@
-// Isi dengan Google Maps JavaScript API Key untuk mengaktifkan basemap GoogleMutant (roadmap).
-// Jika dikosongkan, peta jatuh kembali (fallback) ke basemap OpenStreetMap standar.
 const GOOGLE_MAPS_API_KEY = '';
 
 const SURABAYA_CENTER = [-7.2575, 112.7521];
@@ -11,7 +9,7 @@ let routeLayers = { shortest: null, safest: null, mix: null };
 let hospitalMarkers = [];
 let hospitalsData = [];
 
-// Warna solid per mode supaya beberapa rute bisa dibandingkan sekaligus di peta.
+
 const ROUTE_COLORS = {
   shortest: '#C62828',
   safest: '#2E7D32',
@@ -60,8 +58,6 @@ function addOsmFallbackLayer() {
   }).addTo(map);
 }
 
-// Kontrol gabungan: arah mata angin (atas) + legenda (bawah), ditempatkan
-// sebagai satu box di pojok kanan atas sesuai kaidah kartografi standar.
 L.Control.MapDecorations = L.Control.extend({
   options: { position: 'topright' },
 
@@ -98,8 +94,7 @@ L.Control.MapDecorations = L.Control.extend({
       </div>
     `;
 
-    // Supaya klik/scroll di dalam box legenda tidak ikut men-trigger event peta di baliknya.
-    L.DomEvent.disableClickPropagation(container);
+   L.DomEvent.disableClickPropagation(container);
     L.DomEvent.disableScrollPropagation(container);
 
     return container;
@@ -156,7 +151,6 @@ async function loadHospitalData() {
   hospitalsData.forEach((feature) => {
     const [lng, lat] = feature.geometry.coordinates;
     const marker = L.marker([lat, lng], { icon: hospitalIcon }).addTo(map);
-    // Fix: key GeoJSON adalah "name", bukan "nama".
     marker.bindPopup(feature.properties.name);
     hospitalMarkers.push(marker);
   });
@@ -202,9 +196,7 @@ function drawRoute(mode, geometry) {
   map.fitBounds(boundsGroup.getBounds(), { padding: [30, 30] });
 }
 
-// Memberi efek flash (garis menebal sesaat) supaya user tetap dapat konfirmasi
-// visual bahwa rute baru saja digambar ulang, walau bentuknya sama persis
-// dengan rute mode lain (mis. Safest Path yang kebetulan identik dengan Shortest Path).
+
 function flashRouteLayer(mode, layer) {
   layer.setStyle({ weight: ROUTE_BASE_WEIGHT * 2.4, opacity: 1 });
   setTimeout(() => {
